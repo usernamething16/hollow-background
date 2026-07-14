@@ -8,11 +8,36 @@ using UnityEngine.UI;
 
 namespace HollowBackgroundCapture
 {
-	public class GlobalSettings
+	public class HollowBackgroundCaptureMod: Mod
 	{
-		public KeyCode ToggleUI	= KeyCode.T;
-		public KeyCode Record = KeyCode.R;
-		public int TargetFPS = 60;
-		public string OutputDir = "";
+
+	}
+
+	internal class MenuToolsBehaviour : MonoBehaviour
+	{
+		private void Update()
+		{
+			
+		}
+
+		private SetUIHidden(bool hidden)
+		{
+			
+		}
+
+		private static GameObject LocateMenuCanvas()
+		{
+			
+		}
+
+		private IEnumerator RecordRoutine()
+		{
+			
+		}
+
+		private void OnDestroy()
+		{
+			
+		}
 	}
 }
