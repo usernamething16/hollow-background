@@ -13,7 +13,7 @@ namespace HollowBackgroundCapture
 
 	}
 
-	internal class MenuToolsBehaviour : MonoBehaviour
+	internal class HollowBackgroundCaptureBehaviour : MonoBehaviour
 	{
 		private void Update()
 		{

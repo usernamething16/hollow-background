@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <AssemblyName>MenuBackgroundTools</AssemblyName>
-    <RootNamespace>MenuBackgroundTools</RootNamespace>
+    <AssemblyName>HollowBackgroundCapture</AssemblyName>
+    <RootNamespace>HollowBackgroundCapture</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <DebugType>portable</DebugType>
