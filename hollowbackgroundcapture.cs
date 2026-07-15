@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.IO;
-using Modding;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Modding;
 
 namespace HollowBackgroundCapture
 {
@@ -20,19 +20,19 @@ namespace HollowBackgroundCapture
 			
 		}
 
-		private SetUIHidden(bool hidden)
+		private void SetUIHidden(bool hidden)
 		{
 			
 		}
 
 		private static GameObject LocateMenuCanvas()
 		{
-			
+			return null;
 		}
 
 		private IEnumerator RecordRoutine()
 		{
-			
+			return null;		
 		}
 
 		private void OnDestroy()
