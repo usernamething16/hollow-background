@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Modding;
+using System.Drawing.Text;
 
 namespace HollowBackgroundCapture
 {
@@ -30,9 +31,27 @@ namespace HollowBackgroundCapture
 
 	internal class HollowBackgroundCaptureBehaviour : MonoBehaviour
 	{
+		private const KeyCode ToggleUiKey = KeyCode.F9;
+		private const KeyCode ToggleRecordingKey = KeyCode.F10;
+		private const int Fps = 60;
+
+		private GameObject _menuCanvas;
+		private bool _uiHidden;
+		private bool _recording;
+		private int _frameIndex;
+
 		private void Update()
 		{
-			
+			if (Input.GetKeyDown(ToggleUiKey))
+				SetUIHidden(!_uiHidden);
+
+			if (Input.GetKeyDown(ToggleRecordingKey))
+			{
+				if (!_recording)
+					_recording = false;
+				else
+					StartCoroutine(RecordRoutine());
+			}
 		}
 
 		private void SetUIHidden(bool hidden)
