@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using Modding;
 using System.Drawing.Text;
 using System.Data.Odbc;
+using UnityEngine.Rendering;
 
 namespace HollowBackgroundCapture
 {
@@ -69,6 +70,18 @@ namespace HollowBackgroundCapture
 			_uiHidden = true;
 			_menuCanvas.SetActive(!hidden);
 
+			foreach (Transform t in Resources.FindObjectsOfTypeAll<Transform>())
+			{
+				GameObject go = t.gameObject;
+
+				if (!go.scene.isLoaded)
+					continue;
+				if (go.name.IndexOf("logo", StringComparison.OrdinalIgnoreCase) < 0)
+					continue;
+
+				go.SetActive(!hidden);
+			}
+
 			foreach (MonoBehaviour mb in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
 			{
 				if (mb != null && mb.GetType().Name == "ModVersionDraw")
@@ -76,6 +89,7 @@ namespace HollowBackgroundCapture
 			}
 
 			Cursor.visible = !hidden;
+			_uiHidden = hidden;
 		}
 
 		private static GameObject LocateMenuCanvas()
