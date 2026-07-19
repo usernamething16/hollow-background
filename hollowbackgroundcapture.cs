@@ -80,7 +80,15 @@ namespace HollowBackgroundCapture
 
 		private static GameObject LocateMenuCanvas()
 		{
-			return null;
+			UIManager ui = UIManager.instance;
+			if (ui != null && ui.UICanvas != null)
+				return ui.UICanvas.gameObject;
+
+			GameObject byPath = GameObject.Find("UIManager/UICanvas");
+			if (byPath != null)
+				return byPath;
+
+			return GameObject.Find("UICanvas");
 		}
 
 		private IEnumerator RecordRoutine()
