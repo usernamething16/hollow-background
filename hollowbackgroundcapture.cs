@@ -37,8 +37,8 @@ namespace HollowBackgroundCapture
 		private const int Fps = 60;
 
 		private GameObject _menuCanvas;
-		private bool _uiHidden;
-		private bool _recording;
+		private bool _uiHidden = false;
+		private bool _recording = false;
 		private int _frameIndex;
 
 		private void Update()
@@ -69,7 +69,7 @@ namespace HollowBackgroundCapture
 			_uiHidden = true;
 			_menuCanvas.SetActive(!hidden);
 
-			foreach (MonoBehaviour mb in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+			foreach (MonoBehaviour mb in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
 			{
 				if (mb != null && mb.GetType().Name == "ModVersionDraw")
 					mb.enabled = !hidden;
@@ -93,6 +93,12 @@ namespace HollowBackgroundCapture
 
 		private IEnumerator RecordRoutine()
 		{
+			string outputDir = Path.Combine(Application.persistentDataPath, "MenuRecording", DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss"));
+			Directory.CreateDirectory(outputDir);
+
+			_frameIndex = 0;
+			_recording = true;
+
 			return null;		
 		}
 
