@@ -45,14 +45,20 @@ namespace HollowBackgroundCapture
 		private void Update()
 		{
 			if (Input.GetKeyDown(ToggleUiKey))
+			{
+				HollowBackgroundCaptureMod.Instance.Log("key pressed brah");
 				SetUIHidden(!_uiHidden);
+			}
 
 			if (Input.GetKeyDown(ToggleRecordingKey))
 			{
-				if (!_recording)
+				if (_recording)
 					_recording = false;
 				else
+				{
+					HollowBackgroundCaptureMod.Instance.Log("key pressed brah");
 					StartCoroutine(RecordRoutine());
+				}
 			}
 		}
 
@@ -126,9 +132,11 @@ namespace HollowBackgroundCapture
 
 				Destroy(shot);
 
-				File.WriteAllBytes(Path.Combine(outputDir, $"frame_{_frameIndex:D6}, png"), png);
+				File.WriteAllBytes(Path.Combine(outputDir, $"frame_{_frameIndex:D6}.png"), png);
 				_frameIndex++;
 			}
+
+			Time.captureFramerate = 0;
 		}
 
 		private void OnDestroy()
