@@ -113,12 +113,28 @@ namespace HollowBackgroundCapture
 			_frameIndex = 0;
 			_recording = true;
 
-			return null;		
+			Time.captureFramerate = Fps;
+
+			HollowBackgroundCaptureMod.Instance.Log($"Recording started. output: {outputDir}");
+			
+			while (_recording)
+			{
+				yield return new WaitForEndOfFrame();
+
+				Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+				byte[] png = shot.EncodeToPNG();
+
+				Destroy(shot);
+
+				File.WriteAllBytes(Path.Combine(outputDir, $"frame_{_frameIndex:D6}, png"), png);
+				_frameIndex++;
+			}
 		}
 
 		private void OnDestroy()
 		{
-			
+			Time.captureFramerate = 0;
+			Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
 		}
 	}
 }
